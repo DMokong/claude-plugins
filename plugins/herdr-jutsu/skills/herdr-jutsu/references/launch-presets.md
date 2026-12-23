@@ -9,10 +9,10 @@ both `agent_args` (caller input) and `effective_agent_args` (launched argv).
 
 | Role | Args after `--` | Why |
 |---|---|---|
-| scout / researcher | `--model haiku --effort low --permission-mode plan` | Cheap, read-only, cannot edit |
+| scout / researcher | `--model haiku --effort medium --permission-mode plan` | Cheap, read-only, cannot edit |
 | implementer | `--model sonnet --effort medium --permission-mode acceptEdits` | Edits freely, still asks before shell |
 | hard implementer / debugger | `--model opus --effort high --permission-mode acceptEdits` | Judgment-heavy work |
-| architect / final reviewer | `--model fable --effort high --permission-mode plan` | Thinks, does not touch files |
+| architect / final reviewer | `--model opus --effort high --permission-mode plan` | Thinks, does not touch files |
 | handoff successor | same args as the member it replaces | Behaviour continuity |
 | A2A member | launcher: `--a2a [--peer <name> …]`; normal role args after `--` | Guarded Q&A with the parent and named siblings; see `a2a.md` |
 
@@ -54,7 +54,7 @@ both `agent_args` (caller input) and `effective_agent_args` (launched argv).
   second command group, all with `--resolve-host-executables`; use that flag in manual
   absolute-path checks too. Codex loads a project layer only for a trusted repository, so
   the reported state is `enforced_if_trusted`, never an unconditional claim.
-- `-m <model>` and `-c model_reasoning_effort=<low|medium|high>` override
+- `-m <model>` and `-c model_reasoning_effort=<low|medium|high|xhigh|max>` override
   `~/.codex/config.toml`; omit them to inherit the user's defaults.
 - **Codex offers its self-update dialog on every launch until the user decides**, so a Codex
   spawn commonly returns **exit 3 / `agent_not_ready`** — the member exists and is
