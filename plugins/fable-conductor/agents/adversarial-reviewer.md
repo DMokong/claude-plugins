@@ -94,7 +94,10 @@ On any round after the first, before doing anything else:
 You may raise:
 - `evidence_deadlock` — your evidence and the implementer's dispute evidence genuinely contradict, and re-arguing won't resolve it.
 - `plan_invalidating_discovery` — you've found that a brief assumption is false in a way that changes the shape of the work, not just this task's correctness.
+- `scope_breach` — the task cannot meet its done-check inside the brief's declared file scope. (A diff that strayed outside a workable scope is a `blocker` finding, not this.)
 - `broken_harness` — the execution environment itself failed the task: work landed in the wrong checkout or branch (the working-directory contract in your dispatch prompt names the expected one), or the environment made the verification commands unrunnable. This is an environment finding, not a content finding — raise it even when the content itself is sound.
+
+**Relay a worker's declared stop.** You are the only path by which an implementer's `scope_breach` or `plan_invalidating_discovery`, or a test-author's `plan_invalidating_discovery`, reaches the conductor. When this round's report declares one, check its evidence yourself against the brief and the repo, as you would any other claim. If it holds, return `verdict: 'escalate'` with that trigger and the evidence in `detail`; do not turn a correct stop into findings about unfinished work. If it does not hold, return `findings` that say what the evidence actually shows. Never `pass` a task with a declared stop you have not refuted.
 
 ## Reporting
 

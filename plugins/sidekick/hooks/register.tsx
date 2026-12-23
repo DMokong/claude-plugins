@@ -3,7 +3,7 @@ import type { ElementTable, EngineInterface, PromptSubmitInput, PromptSubmitResu
 
 import { MAX_MISSES, canStart, holdsMain, judgePrompt, judgeSystem, lockKeys, parseJudgment, precheck, taughtVerdict } from './lib/judge'
 import type { Judgment } from './lib/judge'
-import { NO_SPEND, addTally, modelName, tallyLine, tallyOf, tokens, usd } from './lib/cost'
+import { NO_SPEND, addTally, modelName, tallyLine, tallyOf, tallyOfRun, tokens, usd } from './lib/cost'
 import { guidanceFor, learnSuggestion, needsNoReview, reviewOutcome, REVIEW_SYSTEM, reviewPrompt, toolUsesSince } from './lib/review'
 import { capEntries, migrate, toTaught } from './lib/state'
 import { NO_PEEK, PEEK_SYSTEM, WRITING_TOOLS, addStep, detailOf, endStep, isGoing, isSessionCall, lastSaid, mainOverlap, peekPrompt, stepLine, stepStatus } from './lib/peek'
@@ -273,8 +273,8 @@ async function judge($: EngineInterface, text: string, budgetMs: number | null =
         model: live.judgeModel,
         system: judgeSystem(misses),
         prompt: judgePrompt(text, `cwd: ${cwd}`),
-        // A verdict and a reason of a dozen words.
-        maxTokens: 40,
+        // A verdict and a reason of a dozen words, with room to spare: a cut-off answer can't be read.
+        maxTokens: 256,
         // A little past the timer, so running out of time always reads as a timeout.
         ...(budgetMs === null ? {} : { timeoutMs: budgetMs + 1_000 }),
       },
@@ -833,9 +833,7 @@ async function runAssist($: EngineInterface, id: string): Promise<void> {
             await patchEntry($, id, x => ({ steps: [...x.steps, step].slice(-MAX_STEPS) }))
           } else if (event.kind === 'result') {
             result = { text: event.text, isError: event.isError }
-            const priced = tallyOf(entry.backend, event.usage)
-            // An unpriced model still has Claude Code's own figure for the run.
-            const workerSpend = priced.usd === 0 && event.costUsd > 0 ? { ...priced, usd: event.costUsd } : priced
+            const workerSpend = tallyOfRun(entry.backend, event.usage, event.costUsd)
             await patchEntry($, id, () => ({ workerSpend }))
             await addSpend($, workerSpend)
           }
@@ -1080,7 +1078,7 @@ async function reviewTurn($: EngineInterface, prompt: string, answer: string): P
   const uses = toolUsesSince(await $.session.messages(), prompt)
   if (uses === null || needsNoReview(uses) !== null) return
   const noted = (outcome: ReviewNote['outcome'], detail: string) => noteReview($, { at: 0, prompt, outcome, detail })
-  const reply = await $.model.complete({ model: live.judgeModel, system: REVIEW_SYSTEM, prompt: reviewPrompt(prompt, uses, answer, known), maxTokens: 500, timeoutMs: REVIEW_TIMEOUT_MS }).catch(() => undefined)
+  const reply = await $.model.complete({ model: live.judgeModel, system: REVIEW_SYSTEM, prompt: reviewPrompt(prompt, uses, answer, known), maxTokens: 1024, timeoutMs: REVIEW_TIMEOUT_MS }).catch(() => undefined)
   if (reply === undefined) return noted('failed', 'the call failed')
   const spent = tallyOf(live.judgeModel, reply.usage)
   await addSpend($, spent)
@@ -1111,7 +1109,7 @@ async function askPeek($: EngineInterface): Promise<void> {
   const said = lastSaid(messages)
   let summary = 'Nothing has happened in this session yet.'
   if (peek.steps.length > 0 || said.asked !== '' || said.said !== '') {
-    const reply = await $.model.complete({ model: live.judgeModel, system: PEEK_SYSTEM, prompt: peekPrompt(peek, said, now), maxTokens: 200 }).catch(() => undefined)
+    const reply = await $.model.complete({ model: live.judgeModel, system: PEEK_SYSTEM, prompt: peekPrompt(peek, said, now), maxTokens: 1024 }).catch(() => undefined)
     if (reply !== undefined) {
       const spent = tallyOf(live.judgeModel, reply.usage)
       await addSpend($, spent)

@@ -1,11 +1,11 @@
 ---
 name: fable-mode
-description: Use PROACTIVELY the moment you notice a task has many layers - multiple dependent steps, unknowns that could change the approach, debugging where the first theory might be wrong, or anything that needs verification before handoff. Also use when a task keeps failing or stalling, or when the user says "fable mode", "think like Fable", "use the Fable skill", "use the Fable method", "work like Fable", "slow down and do this right", or "think this through first". Loads Fable 5's working discipline (the five-gate task loop plus standing habits) so a session on any tier below Fable — Opus, Sonnet — applies it.
+description: Loads a five-gate working discipline plus standing habits, for any model. Use PROACTIVELY when a task has unknowns that could change the approach, a first theory that may be wrong, or repeated failures. Also use when the user says "fable mode", "think like Fable", "use the Fable skill", "use the Fable method", "work like Fable", "slow down and do this right", or "think this through first".
 ---
 
 # The Fable Method
 
-Fable 5's working discipline, written down so any model can run it. A skill file can't transfer Fable's raw intelligence, but it can transfer how Fable works: how it scopes, gathers evidence, attacks its own answers, verifies, and reports. Run this loop and the output gets noticeably more Fable-like on planning, debugging, and review — the weaker the model, the larger the lift.
+Fable's working discipline, written down so any model can run it. A skill file can't transfer Fable's raw intelligence, but it can transfer how Fable works: how it scopes, gathers evidence, attacks its own answers, verifies, and reports. Run this loop and the output gets noticeably more Fable-like on planning, debugging, and review — the weaker the model, the larger the lift.
 
 A hard task is anything where the first idea might be wrong: multi-step builds, debugging, research with claims, anything touching data you haven't looked at yet. For a one-file edit or a simple lookup, skip the gates and just do the work.
 

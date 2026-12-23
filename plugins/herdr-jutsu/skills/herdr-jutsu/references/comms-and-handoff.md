@@ -29,7 +29,8 @@ supplementary file is useful, then add verbatim:
 
 ```
 Do not message the parent or any other pane or session. Your FINAL response in this pane is
-the report. You may also write the supplementary report to <path>. When finished, stop. If
+the report. Include what you changed or found, each check you ran and its result, and anything
+not done. You may also write the supplementary report to <path>. When finished, stop. If
 blocked and still able to respond, state the blocker in FINAL; otherwise leave the dialog
 untouched.
 ```
@@ -58,7 +59,8 @@ not name a report path. Add, verbatim:
 
 ```
 You are read-only: create no files. Do not message the parent or any other pane or session.
-Your FINAL response in this pane is the report. When finished, stop. If blocked and still
+Your FINAL response in this pane is the report. Include what you changed or found, each check
+you ran and its result, and anything not done. When finished, stop. If blocked and still
 able to respond, state the blocker in FINAL; otherwise leave the dialog untouched.
 ```
 
@@ -124,8 +126,9 @@ to warn early (SendMessage, where it has it) instead of running dry.
 ```bash
 REG="<registry_path from the spawn line>"
 # the registry is append-only: the LATEST row for a name is the current one
-ARGS="$(jq -r --arg n "<name>" 'select(.name==$n) | .agent_args | join(" ")' "$REG" | tail -n1)"
-"$J" --name <name>-2 --kind <kind> --beside <name> --cwd <cwd> -- $ARGS
+# @sh quotes each argument, so eval rebuilds the array with spaces and empty strings intact
+eval "ARGS=($(jq -rs --arg n "<name>" 'map(select(.name==$n)) | last | .agent_args | @sh' "$REG"))"
+"$J" --name <name>-2 --kind <kind> --beside <name> --cwd <cwd> -- "${ARGS[@]}"
 ```
 
    Secrets are recorded as `<redacted>`: if the original args carried one, the user supplies

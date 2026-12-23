@@ -19,13 +19,13 @@ DOCS_CATALOG='.claude-plugin/marketplace.json'
 # The closed action vocabulary of the per-round procedure.
 DOCS_ACTIONS='dispatch_verifier rerun_attempt claude_round escalate fix_invocation'
 
-# Files this feature must not have touched. The agent definitions are appended at run
-# time from the merge base's own listing, so an ADDED or REMOVED agent fails too.
-DOCS_FROZEN="$DOCS_C/references/workflows/execute-wave.js
-$DOCS_C/references/workflows/test-adversary.js
-$DOCS_C/references/workflows/final-audit.js
-$DOCS_C/references/escalation.md
-$DOCS_C/references/weave.md"
+# Files that must match the merge base. 1.3.1 changed the other workflows, references and
+# agents on purpose, so those left the list. The set of agent files is still compared with
+# the merge base's own listing, so an ADDED or REMOVED agent fails too.
+DOCS_FROZEN="$DOCS_C/references/workflows/test-adversary.js
+plugins/fable-conductor/agents/implementer.md
+plugins/fable-conductor/agents/spec-auditor.md
+plugins/fable-conductor/agents/verifier.md"
 
 # --- helpers -------------------------------------------------------------------------
 
@@ -204,7 +204,6 @@ test_docs_frozen_files_are_byte_identical() {
 
   list="$CASE_ROOT/frozen.list"
   printf '%s\n' "$DOCS_FROZEN" >"$list"
-  cat "$agents_base" >>"$list"
 
   while IFS= read -r p; do
     [ -n "$p" ] || continue
@@ -214,6 +213,35 @@ test_docs_frozen_files_are_byte_identical() {
       teardown_case; return
     fi
   done <"$list"
+  ok "$CURRENT_TEST"
+  teardown_case
+}
+
+# --- a declared stop reaches the conductor, and the review checks keep their settings ----
+
+test_docs_reviewer_relays_declared_stops() {
+  setup_case
+  local a="$REPO_ROOT/plugins/fable-conductor/agents" w="$REPO_ROOT/$DOCS_C/references/workflows" t
+  for t in scope_breach plan_invalidating_discovery; do
+    if ! grep -q "^- \`$t\` — " "$a/adversarial-reviewer.md"; then
+      fail_case "the reviewer may not raise $t"; teardown_case; return
+    fi
+  done
+  if ! grep -Fq "Relay a worker's declared stop" "$a/adversarial-reviewer.md"; then
+    fail_case "the reviewer is not told to relay a declared stop"; teardown_case; return
+  fi
+  if grep -Fq 'blocker: plan' "$a"/*.md; then
+    fail_case "an agent names a trigger outside the enum"; teardown_case; return
+  fi
+  if ! grep -Fq "required: ['trigger', 'detail']" "$w/execute-wave.js"; then
+    fail_case "an escalation may omit its trigger or detail"; teardown_case; return
+  fi
+  if ! grep -Fq "model: 'haiku', effort: 'low', agentType: A.agentTypes.verifier" "$w/execute-wave.js"; then
+    fail_case "the verifier is no longer haiku"; teardown_case; return
+  fi
+  if ! grep -Fq "model: 'haiku', effort: 'medium', schema: VOTER_SCHEMA" "$w/final-audit.js"; then
+    fail_case "the refute voters are not haiku at medium effort"; teardown_case; return
+  fi
   ok "$CURRENT_TEST"
   teardown_case
 }

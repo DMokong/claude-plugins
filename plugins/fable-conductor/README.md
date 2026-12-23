@@ -49,12 +49,12 @@ You escalate a *task's* tier, never a role's — the checkpoint design never cha
 
 ### Conductor tiers
 
-The conductor role transfers to weaker models; Fable's judgment does not:
+Fable and opus run the full protocol; sonnet runs a reduced one:
 
 - **Fable** — full protocol as written.
-- **Opus — emulation mode.** fable-mode's five-gate discipline is required as a judgment prosthetic; refute panel raised to 5; defer-to-Fable available for precedent-setting or design-intent deadlocks; conductor tier disclosed in every report.
+- **Opus** — full protocol: conducts, adjudicates and does the final review itself, working through fable-mode's gates. Refute panel stays at 3, or 5 when the stakes justify it; defers to Fable only if you ask; conductor tier disclosed in the final report.
 - **Sonnet — structure-only mode.** Workers become peers, but the structure still pays (adversarial two-stage review, file contracts, fresh-context workers, parallel fan-out are model-independent wins). Dispatching workers *above* the conductor's tier is correct and encouraged.
-- **Finalize handoff** — any conductor can run Phases 1–4 and hand the judgment seams to a Fable session via the stream directory. The file contracts make this free: everything Fable needs is already on disk.
+- **Finalize handoff** — a sonnet conductor (or an opus one, if you ask) can run Phases 1–4 and hand the judgment seams to a Fable session via the stream directory. The file contracts make this free: everything Fable needs is already on disk.
 
 ## Agents
 
@@ -114,7 +114,7 @@ Key invariants (normative detail in `skills/conduct/references/contracts.md`):
 - **Pointers, never copies** — artifacts owned by other systems are referenced by path/id, never duplicated.
 - **Append-only reports** — each agent stamps `## <role> — round <N>`; nobody edits a prior section; evidence is command-output tails adjacent to every claim; provenance wins (verifier tails beat implementer self-report).
 - **Working-directory contract** — every brief and worker prompt names the absolute target checkout and branch, guarded by `git rev-parse`. Workers inherit the dispatcher's cwd, which is often the *wrong* repo; this contract exists because of a real field defect.
-- **Escalation triggers** — `fix_exhaustion | evidence_deadlock | plan_invalidating_discovery | scope_breach | broken_harness`. Each escalation is self-contained: the conductor reads the brief + report it points at and rules without re-deriving the task. The adjudication playbook runs cheapest-first: amend the brief → adjudicate the deadlock → defer to Fable → pull into session (last resort, always recorded) → replan the subgraph → bundle genuine product decisions for the human.
+- **Escalation triggers** — `fix_exhaustion | evidence_deadlock | plan_invalidating_discovery | scope_breach | broken_harness`. Each escalation is self-contained: the conductor reads the brief + report it points at and rules without re-deriving the task. The adjudication playbook runs cheapest-first: amend the brief → adjudicate the deadlock → defer to Fable (sonnet conductors, or on request) → pull into session (last resort, always recorded) → replan the subgraph → bundle genuine product decisions for the human.
 
 ## Weave — plays well with others
 
@@ -136,7 +136,7 @@ Regardless of what's woven in, the conductor always owns: task briefs, wave comp
 - **Trivial edits** — a rename, a typo, a config bump. Just do it.
 - **Haiku sessions** — no leverage over any worker tier and thin judgment for adjudication.
 
-**Relationship to fable-mode:** fable-mode disciplines how a *single* session works; fable-conductor orchestrates *many* sessions across the model ladder. They stack — the recommended setup is this skill running on a Fable session that also honours the fable-mode gates.
+**Relationship to fable-mode:** fable-mode disciplines how a *single* session works; fable-conductor orchestrates *many* sessions across the model ladder. They stack — the recommended setup is this skill running on a Fable or opus session that also honours the fable-mode gates.
 
 ## Layout
 
@@ -158,6 +158,7 @@ fable-conductor/
 
 ## Version history
 
+- **1.3.1** — a worker's declared `scope_breach` or `plan_invalidating_discovery` now reaches the conductor through the reviewer; opus conducts with the full protocol; refute voters run at medium effort
 - **1.3.0** — optional, opt-in Codex implementer for a single task's implementer round, with Claude's verifier and adversarial reviewer unchanged
 - **1.1.3** — socket-aware conducting (conductor-to-conductor messaging; sockets carry pointers and wake-ups only, file state remains authoritative) + Claude-5-era prompt economy
 - **1.1.2** — blinded-review findings on the v1.1.1 working-directory contract
