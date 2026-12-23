@@ -35,7 +35,7 @@ updates the registered source.
 | Plugin | Version | Lives in | What it does |
 |---|---|---|---|
 | [`fable-mode`](plugins/fable-mode) | 1.1.1 | this repo | Fable 5's working discipline as a skill — a five-gate task loop (scope → evidence → adversarial reasoning → verification → calibrated reporting) for complex, multi-step, or uncertain work. |
-| [`fable-conductor`](plugins/fable-conductor) | 1.3.0 | this repo | Orchestration of whole work streams — Fable owns shaping, spec, planning, escalations, and final review; autonomous opus/sonnet/haiku adversarial waves run everything mechanical in between, coordinated through durable file contracts. |
+| [`fable-conductor`](plugins/fable-conductor) | 1.3.1 | this repo | Orchestration of whole work streams — Fable owns shaping, spec, planning, escalations, and final review; autonomous opus/sonnet/haiku adversarial waves run everything mechanical in between, coordinated through durable file contracts. |
 | [`herdr-jutsu`](plugins/herdr-jutsu) | 0.5.1 | this repo | Raise an isolated crew inside Herdr — brief once, wait on a literal pane id, pull bounded results, handle blocked members, and hand long jobs to a fresh session. |
 | [`bd-issue-band`](plugins/bd-issue-band) | 0.2.1 | this repo | A Claude Code mod: a band above the prompt showing the bd (beads) issue this session holds and how long since its last comment. Dormant where no bd tracker resolves. |
 | [`crew-pane`](plugins/crew-pane) | 0.3.0 | this repo | A Claude Code mod: a status line and `/crew` pane for the crew a session raised inside Herdr, and the stream it conducts. Read-only. |

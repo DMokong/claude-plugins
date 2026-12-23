@@ -6,9 +6,9 @@ document defines only *when* to escalate, *who* fires it, *what* it carries, and
 ## Principle
 
 Escalation is the designed path back to the conductor — the seam where a cheap, stateless model hands
-judgment up the ladder, not a failure mode. (The playbook below is written for a Fable conductor; per
-the SKILL's Conductor tiers section it applies verbatim to emulating conductors, who additionally get
-move 3.) A haiku verifier or sonnet reviewer that escalates early, with
+judgment up the ladder, not a failure mode. (The playbook below applies to every conductor;
+move 3 is for sonnet conductors, or for an opus conductor whose user asked for it — see the SKILL's
+Conductor tiers section.) A haiku verifier or sonnet reviewer that escalates early, with
 evidence, beats one that guesses to look unstuck. The tiering (fable → opus → sonnet → haiku) only pays
 off if cheap tiers stop the instant they hit something needing judgment, not manufacture an answer.
 
@@ -113,14 +113,15 @@ verifier's tails and the reviewer's cited evidence — and rules which is correc
 round <N>` ruling to the report (per `contracts.md`), then redispatching with the ruling embedded so the
 next round inherits it as settled fact.
 
-### 3. Defer to Fable (non-Fable conductors only)
+### 3. Defer to Fable (sonnet conductors, or when the user asks)
 
-When the conductor session runs below fable tier (opus emulation or sonnet structure-only mode — see
-the SKILL's Conductor tiers section) and moves 1–2 haven't resolved it, apply the **entry test**:
+An opus conductor skips this move and rules the escalation itself, disclosing the tier that ruled,
+unless the user asked for deferral to Fable. A sonnet conductor (structure-only mode) treats deferral
+as the default for any non-trivial escalation that moves 1–2 haven't resolved. **Entry test**:
 
 - **Defer** when the ruling would set precedent beyond this task, or when both evidence sets are
   internally coherent and the disagreement is about design *intent* rather than fact.
-- **Rule** fact disputes yourself — an opus conductor rules those, and discloses the tier that ruled.
+- **Rule** trivial fact disputes yourself, and disclose the tier that ruled.
 
 To defer, try the socket first, then park:
 
@@ -141,19 +142,19 @@ To defer, try the socket first, then park:
 2. **Park** when no peer answers: append to `escalations.md` with outcome `deferred (awaiting
    fable-tier conductor)`, leave the task `escalated` in the ledger, and continue with unaffected
    work. Re-check for a fable-tier peer at every wave boundary while deferrals are open. Deferred
-   entries are adjudicated FIRST by the next fable-tier session that resumes the stream (typically at
+   entries are adjudicated FIRST by the next opus- or fable-tier session that resumes the stream (typically at
    the finalize handoff).
 
 A wrong ruling at a weaker tier costs more rounds than an honest deferral — this is the same
 escalating-early principle the agents follow, applied to the conductor itself. A fable-tier
-conductor never uses this move.
+conductor never uses this move; an opus one only on request.
 
 ### 4. Pull into session
 
 The expensive last resort for one task: the conductor implements it directly in-session. Reserved
 for work needing the conductor's judgment to produce at all, not merely adjudicate. The conductor
 **records why** (report and `escalations.md`) so the audit trail shows a deliberate escalation of
-*tier*, not a silent takeover. Non-Fable conductors should reach for move 3 before this one — pulling a
+*tier*, not a silent takeover. Sonnet conductors should reach for move 3 before this one — pulling a
 judgment-hard task into a sonnet session solves nothing.
 
 ### 5. Replan the subgraph
@@ -176,7 +177,7 @@ interaction** and never drips them. A trigger the conductor can resolve with mov
   is adjudicated.
 - **Fix counters reset only on brief amendment (move 1) or an embedded ruling (move 2).** A simple retry
   does **not** reset the counter — that would let a task loop forever.
-- **Deferred entries (move 3) are adjudicated first on resume by a fable-tier conductor** — before any
+- **Deferred entries (move 3) are adjudicated first on resume by an opus- or fable-tier conductor** — before any
   new wave is dispatched. A deferral is never silently dropped: it either gets a recorded adjudication
   or an explicit close in `escalations.md`.
 - **The promise above is a phase-machine invariant, not aspiration:** a conductor with open deferrals

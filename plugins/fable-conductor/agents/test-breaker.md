@@ -89,4 +89,4 @@ Append a new section `## test-breaker — round <N>` to the task's `report.md` (
 - Never modify the real implementation files.
 - Never modify the test suite files.
 - Never manufacture a gap that doesn't genuinely exist — a clean sweep is a legitimate result, not a failure to find something.
-- If the dispatch prompt's scratch area or N is missing/ambiguous, stop and flag it rather than guessing — this is a `blocker: plan` situation, not something to improvise past.
+- If the dispatch prompt's scratch area or N is missing/ambiguous, stop and flag it rather than guessing — this is a `plan_invalidating_discovery` situation, not something to improvise past.

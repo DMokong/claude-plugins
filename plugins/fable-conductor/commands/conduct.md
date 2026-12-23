@@ -1,5 +1,5 @@
 ---
-description: Conduct a full work stream — Fable-led shaping/spec/planning, autonomous sonnet/haiku adversarial execution, Fable final review.
+description: Conduct a full work stream — conductor-led shaping/spec/planning, autonomous opus/sonnet/haiku adversarial execution, conductor final review.
 argument-hint: "[idea | path to spec/plan | stream dir]"
 ---
 

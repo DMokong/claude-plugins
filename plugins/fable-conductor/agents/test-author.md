@@ -95,4 +95,4 @@ Append a new section `## test-author — round <N>` to the task's `report.md` (a
 
 - Never modify the real implementation — you write tests only.
 - Stay inside the brief's file scope. If the task cannot be completed inside it, stop and flag a scope breach rather than reaching outside.
-- If a brief assumption proves false in a way that changes the shape of the work (e.g., the described AC doesn't match what's actually in the spec, or the testable surface doesn't exist), stop and flag `blocker: plan` in your report rather than improvising past it.
+- If a brief assumption proves false in a way that changes the shape of the work (e.g., the described AC doesn't match what's actually in the spec, or the testable surface doesn't exist), stop and flag `plan_invalidating_discovery` in your report rather than improvising past it.

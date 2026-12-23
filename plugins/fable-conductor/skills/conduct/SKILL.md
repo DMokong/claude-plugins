@@ -7,8 +7,8 @@ description: >-
   feature arc (idea to spec to plan to implement to test to review to ship), especially on a
   frontier/judgment-tier session. Runs a full work stream with conductor judgment at
   shape/spec/plan/escalations/final-review and autonomous opus/sonnet/haiku adversarial waves for
-  everything mechanical in between. Non-Fable sessions conduct too: opus in emulation mode, sonnet
-  in structure-only mode, either handing Phase 5 to a Fable session (see Conductor tiers).
+  everything mechanical in between. Fable and opus sessions run the full protocol; sonnet conducts
+  in structure-only mode and can hand Phase 5 to a Fable session (see Conductor tiers).
   fable-mode disciplines a single session; this skill orchestrates many — they stack.
 ---
 
@@ -26,17 +26,17 @@ Maximise the expensive model where judgment actually lives — shaping, spec, pl
 - **Trivial edits** — a rename, a typo, a config bump. Just do it; do not spin up a stream directory for a two-minute change.
 - **Haiku sessions** — no leverage over any worker tier and thin judgment for adjudication. Do the work directly, or ask the user to relaunch on a stronger model if the arc genuinely warrants conducting.
 
-A non-Fable session is NOT automatically disqualified — see **Conductor tiers** below. Opus conducts in emulation mode; sonnet conducts in structure-only mode; both can hand Phase 5 to a Fable session.
+A non-Fable session is NOT automatically disqualified — see **Conductor tiers** below. Opus runs the full protocol, final review included; sonnet conducts in structure-only mode and can hand Phase 5 to a Fable session.
 
-## Conductor tiers — emulation and handoff
+## Conductor tiers and handoff
 
-The conductor role transfers to weaker models; Fable's judgment does not. Detect which model this session runs, record it as `conductor_model` in `stream.md` at Phase R, and apply the matching mode:
+Detect which model this session runs, record it as `conductor_model` in `stream.md` at Phase R, and apply the matching mode:
 
-- **Fable** — full protocol as written. Everything below is inapplicable.
-- **Opus — emulation mode.** The five-gate discipline is the prosthetic that closes part of the judgment gap: invoke `fable-mode` before conducting (in emulation it is REQUIRED, not recommended — if it is not installed, warn the user and inline its gate rules from `references/weave.md` before proceeding). Compensate at the weak seams: raise `final-audit.js`'s `panelSize` to 5. On escalations, work moves 1–2 at full effort and rule fact disputes yourself; reach for **defer-to-Fable** only under its entry test in `references/escalation.md` — the ruling would set precedent beyond the task, or the deadlock is about design intent rather than fact. An honest deferral beats a weak ruling, but most deadlocks are fact disputes an opus conductor should rule and disclose. The Gate-5 report MUST disclose the conductor tier ("adjudicated and reviewed at opus tier") — never let the report imply Fable-grade review it didn't get.
+- **Fable** — full protocol as written.
+- **Opus** — full protocol as written: you conduct, adjudicate every escalation, and do the Phase 5 final review yourself. Work through `fable-mode`'s gates: invoke it before conducting, or, if it is not installed, warn the user and inline its gate rules from `references/weave.md`. Leave `final-audit.js`'s `panelSize` at its default of 3; raise it to 5 when the stakes justify it. Defer to Fable or use the finalize handoff only if the user asks. The Gate-5 report MUST disclose the conductor tier ("adjudicated and reviewed at opus tier").
 - **Sonnet — structure-only mode.** The model-leverage premise inverts (workers are peers), but the structure still pays: adversarial two-stage review, file contracts, fresh-context workers, and parallel fan-out are model-independent wins. State this trade-off to the user in one line before Phase 1. Judgment-tier tasks still map to opus — dispatching workers ABOVE the conductor's tier is correct and encouraged. Treat defer-to-Fable as the default for any non-trivial escalation, raise `panelSize` to 5, and strongly prefer the finalize handoff below over conducting Phase 5 yourself. Disclose the tier in every report.
 
-**Finalize handoff (cross-session tiering).** Any conductor may run Phases 1–4 and hand the judgment seams to a Fable session: finish the last wave, park unresolved escalations in `escalations.md` with outcome `deferred (awaiting fable-tier conductor)`, set `phase: finalize` in `stream.md`, append a `## Handoff` section to its body (one paragraph per `references/contracts.md`: what's done, what's parked, where the evidence lives), and hand off: when a fable-tier peer session is live (probe at use time — peer presence is volatile, never bound at Phase R), message it the stream directory path and let it resume directly; otherwise tell the user to resume with `/conduct` on a Fable session — the user relay is the fallback, not the flow. The resuming Fable conductor re-probes capabilities (per `references/weave.md`), adjudicates the deferred escalations first, then runs Phase 5 as written. The file contracts make this free — everything Fable needs is already in the stream directory. When a stream changes conductors, extend `conductor_model` rather than overwriting it (e.g. `sonnet (phases 1-4), fable (phase 5)`).
+**Finalize handoff (cross-session tiering).** A sonnet conductor, or an opus conductor whose user asked for it, may run Phases 1–4 and hand the judgment seams to a Fable session: finish the last wave, park unresolved escalations in `escalations.md` with outcome `deferred (awaiting fable-tier conductor)`, set `phase: finalize` in `stream.md`, append a `## Handoff` section to its body (one paragraph per `references/contracts.md`: what's done, what's parked, where the evidence lives), and hand off: when a fable-tier peer session is live (probe at use time — peer presence is volatile, never bound at Phase R), message it the stream directory path and let it resume directly; otherwise tell the user to resume with `/conduct` on a Fable session — the user relay is the fallback, not the flow. The resuming Fable conductor re-probes capabilities (per `references/weave.md`), adjudicates the deferred escalations first, then runs Phase 5 as written. The file contracts make this free — everything Fable needs is already in the stream directory. When a stream changes conductors, extend `conductor_model` rather than overwriting it (e.g. `sonnet (phases 1-4), fable (phase 5)`).
 
 ## Phase R — Route
 
@@ -71,7 +71,7 @@ Weave the plan *doc* per `references/weave.md` (`superpowers:writing-plans` if p
 - **Dependency-sliced waves.** Slice by dependency, not by category — each wave is a dependency-free batch. Later waves consume earlier waves' outputs.
 - **`parallel_safe`** — set `true` only when a task's file scope is *provably disjoint* from every wave sibling's. v1 has no worktree-merge machinery; disjoint scopes are what make concurrency safe. When in doubt, `false`.
 - **`testable`** — set `true` for tasks with a behavioral surface; it triggers the test-author dispatch inside the wave.
-- **`tier`** per task on the ladder `fable → opus → sonnet → haiku`: `judgment` → opus implementer + reviewer for design-heavy, normative, or architectural tasks; `standard` → sonnet implementer + reviewer. The verifier is **always haiku** regardless of tier. You escalate a *task's* tier, never a role's — the checkpoint design is unchanged. Ladder note: the bottom rung is still Haiku 4.5 while the upper rungs have moved a generation, so boundary tasks priced for an older sonnet may sit differently — re-look at tier assignments rather than inheriting them. The verifier stays haiku regardless: its job is mechanical, and a widened spread costs it nothing.
+- **`tier`** per task on the ladder `fable → opus → sonnet → haiku`: `judgment` → opus implementer + reviewer for design-heavy, normative, or architectural tasks; `standard` → sonnet implementer + reviewer. The verifier is **always haiku** regardless of tier. You escalate a *task's* tier, never a role's — the checkpoint design is unchanged. The verifier stays haiku because its job is mechanical.
 
 Present for approval: the task graph, the wave structure, the tier assignments, and an estimated agent count. **This is the last mandatory human touchpoint.** Between approval here and the final review in Phase 5, the waves run fully autonomous. Say so when you present, and make sure the plan is one you can stand behind unattended.
 
@@ -117,7 +117,7 @@ args = {
 
 ## Escalation loop
 
-An escalation is the designed path back to you, not a failure. Read `references/escalation.md` and adjudicate per its playbook — work the moves in order, cheapest first, your own hands last: **amend the brief** → **adjudicate the deadlock** from both evidence sets → **defer to Fable** (non-Fable conductors: socket-first to a live fable-tier peer, else park — see the entry test and single-writer rule in `references/escalation.md`) → **pull the task into session** (last resort) → **replan the affected subgraph** → **bundle a genuine product decision for the human** (only decisions the human owns; batched, never dripped one at a time).
+An escalation is the designed path back to you, not a failure. Read `references/escalation.md` and adjudicate per its playbook — work the moves in order, cheapest first, your own hands last: **amend the brief** → **adjudicate the deadlock** from both evidence sets → **defer to Fable** (sonnet conductors, or an opus conductor whose user asked for it: socket-first to a live fable-tier peer, else park — see the entry test and single-writer rule in `references/escalation.md`) → **pull the task into session** (last resort) → **replan the affected subgraph** → **bundle a genuine product decision for the human** (only decisions the human owns; batched, never dripped one at a time).
 
 Each escalation object carries `{ taskId, trigger, detail, reportPath, briefPath, roundsCompleted }` — read the two files it points at and rule without re-deriving the task. Record every adjudication in `escalations.md` (you supply the timestamp — no agent stamps its own) *and* append a `## fable — round <N>` section to the task's `report.md` when your ruling becomes settled fact the next round must inherit. Update ledger statuses **before** redispatch. Redispatch via a new wave carrying **only unfinished tasks**; blocked dependents re-enter once their blocker is cleared. Fix counters reset only on brief amendment or an embedded ruling — never on a bare retry. **Never pull a task into the session without recording why** — a silent takeover breaks the audit trail that lets the final report separate verified from adjudicated.
 
@@ -133,7 +133,7 @@ args = {
   acs: [{ id, text }],   // the numbered ACs you extracted
   auditReportPath,  // append-only audit evidence file
   agentTypes: { specAuditor },  // 'specAuditor' -> spec-auditor agent
-  panelSize         // haiku voters per AC; default 3 (5 for non-Fable conductors — see Conductor tiers)
+  panelSize         // haiku voters per AC; default 3 (opus: 5 when stakes justify it; sonnet: 5 — see Conductor tiers)
 }
 ```
 

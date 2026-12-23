@@ -77,7 +77,7 @@ const VERDICT = {
       evidence: { type: 'string' } }, required: ['severity', 'summary', 'evidence'] } },
     escalation: { type: ['object', 'null'], properties: {
       trigger: { enum: ['fix_exhaustion', 'evidence_deadlock', 'plan_invalidating_discovery', 'scope_breach', 'broken_harness'] },
-      detail: { type: 'string' } } }
+      detail: { type: 'string' } }, required: ['trigger', 'detail'] }
   },
   required: ['verdict', 'findings']
 }

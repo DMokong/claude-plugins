@@ -120,7 +120,7 @@ const panelResults = acs.length
           const lens = LENSES[i % LENSES.length]
           const voterPrompt = `AC ${ac.id}: ${ac.text}. The auditor judged it ${verdict.verdict} because ${verdict.evidence}. Try to REFUTE that judgment using the repo at ${A.repoRoot} (read files, run read-only commands). Your lens: ${lens} Return {refuted: boolean, reason}. Default to refuted=false only when the evidence actually holds.`
           // No agentType — plain subagent per the brief; prompt is self-contained.
-          const vote = await agent(voterPrompt, { label: `refute-voter:${ac.id}:${i}`, phase: 'Refute panel', model: 'haiku', effort: 'low', schema: VOTER_SCHEMA })
+          const vote = await agent(voterPrompt, { label: `refute-voter:${ac.id}:${i}`, phase: 'Refute panel', model: 'haiku', effort: 'medium', schema: VOTER_SCHEMA })
           return vote && { ...vote, lens }
         })
       )
