@@ -206,8 +206,8 @@ const TURN_OUTPUT = 500
  * cache plus 500 output tokens, at the main model's rates. An estimate, and the tile says so.
  */
 export function savedFor(mainModel: string, contextTokens: number | undefined, spentUsd: number): number {
-  const price = priceOf(mainModel) ?? priceOf('opus')!
   const context = contextTokens !== undefined && contextTokens > 0 ? contextTokens : DEFAULT_CONTEXT
-  const turn = (context * price.input * 0.1) / 1_000_000 + (TURN_OUTPUT * price.output) / 1_000_000
+  const price = priceOf(mainModel, context) ?? priceOf('opus')!
+  const turn = (context * price.input * price.cacheRead) / 1_000_000 + (TURN_OUTPUT * price.output) / 1_000_000
   return Math.max(0, turn - spentUsd)
 }

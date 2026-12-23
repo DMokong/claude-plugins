@@ -917,6 +917,7 @@ SVG or PNG. Capture them in this public repo's own checkout, so nothing private 
 
 | Version | |
 |---|---|
+| **0.12.1** | Cost estimates match current prices: Fable at $8/$40, each family's own cache-read rate, and Haiku's higher rate for prompts over 100K tokens. The judge, reviews and peek get more room to answer, so a longer reply isn't cut off. Model names in the panel drop their version numbers. |
 | **0.12.0** | The worker starts in the folder your main session is in now (a worktree, say) and gets a recent excerpt of the conversation: what was said, and each command or file as one line, never tool output. The judge still sees only your message, but now passes chores that lean on the conversation only to say which branch, worktree or issue (*"commit what we just did"*). When the worker can't finish, the job goes to Claude by itself with its report; a partly done job comes with a recommendation to give it to Claude. Judge eval: 90/90. |
 | **0.11.0** | The desktop app catches up with the terminal: the band gains peek and the judge, reason and outcome cards, and the toolbox is laid out in tidy rows with a pet picker. Mochi and Tater appear as illustrated, animated pets on the band, panel and dashboard. Mode reads `Auto (shadow)` where the app keeps every message. Tater loses a tail no capybara should have had. |
 | **0.10.2** | Adds an eval of the judge's routing, with published results. No change to how the mod behaves. |

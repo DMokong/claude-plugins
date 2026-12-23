@@ -536,10 +536,13 @@ test('seven days, oldest first, with today last, the best day and the streak', a
 })
 
 test("SAVED is one main-model turn the sidekick took, less what it spent", async () => {
-  expect(near(savedFor('Opus 5.5', 40_000, 0.002), 0.024)).toBe(true)
-  expect(near(savedFor('opus', undefined, 0.002), 0.024)).toBe(true)
-  expect(near(savedFor('some-unknown-model', 40_000, 0.002), 0.024)).toBe(true)
+  expect(near(savedFor('Opus 5.6', 40_000, 0.002), 0.016)).toBe(true)
+  expect(near(savedFor('opus', undefined, 0.002), 0.016)).toBe(true)
+  expect(near(savedFor('some-unknown-model', 40_000, 0.002), 0.016)).toBe(true)
   expect(savedFor('opus', undefined, 1)).toBe(0)
+  // Fable reads its cache at 0.025x; Haiku past 100K tokens pays the long-prompt rate.
+  expect(near(savedFor('fable', 40_000, 0), 0.028)).toBe(true)
+  expect(near(savedFor('haiku', 200_000, 0), 0.01125)).toBe(true)
 })
 
 test('settings: the plugin options are the defaults, and only changed fields are stored', async () => {

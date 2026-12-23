@@ -9,8 +9,8 @@ export const SETTINGS_KEY = 'settings'
 
 /** The models the panel offers, as chip label and alias. */
 export const JUDGE_CHIPS: readonly (readonly [string, string])[] = [
-  ['Haiku 5.5', 'haiku'],
-  ['Sonnet 5.5', 'sonnet'],
+  ['Haiku', 'haiku'],
+  ['Sonnet', 'sonnet'],
 ]
 // No Opus: a worker exists to be cheaper than the main session, and an Opus worker isn't. A
 // chore worth Opus belongs in the main session.
